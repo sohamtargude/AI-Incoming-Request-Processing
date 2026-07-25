@@ -1,6 +1,6 @@
 # AI Incoming Request Processing Workflow
 
-# Overview
+## Overview
 
 This project is an AI-powered customer support system built using **Python**, **Streamlit**, and **Google Gemini AI**.
 
@@ -8,7 +8,7 @@ The application accepts customer requests, classifies them into different reques
 
 ---
 
-# Features
+## Features
 
 - AI-powered request classification using Google Gemini
 - Detects urgency (Low, Medium, High, Critical)
@@ -23,7 +23,7 @@ The application accepts customer requests, classifies them into different reques
 
 ---
 
-# Technologies Used
+## Technologies Used
 
 - Python
 - Streamlit
@@ -33,7 +33,7 @@ The application accepts customer requests, classifies them into different reques
 
 ---
 
-# Project Structure
+## Project Structure
 
 ```text
 Incoming_Request_Processing_Workflow/
@@ -49,38 +49,34 @@ Incoming_Request_Processing_Workflow/
 ```
 
 
-# Workflow
+## Workflow
 
-                Customer Request
-                       │
-                       ▼
-              AI Classification
-                       │
-                       ▼
-        Request Type + Urgency
-                       │
-     ┌─────────┬─────────┬─────────┬─────────┐
-     ▼         ▼         ▼         ▼
- Complaint  General   Service   Escalation
-            Enquiry   Request    / Urgent
-     │         │         │         │
-     ▼         ▼         ▼         ▼
- Execute   Execute   Execute   Execute
- Workflow  Workflow  Workflow  Workflow
-     └─────────┴─────────┴─────────┘
-                       │
-                       ▼
-              Save to CSV Log
-                       │
-                       ▼
-            Display Results
+```mermaid
+flowchart TD
+    A([Customer Request]) --> B[AI Classification]
+
+    B --> C{Determine Request Type<br/>and Urgency}
+
+    C -->|Complaint| D[Complaint Workflow]
+    C -->|General Enquiry| E[General Enquiry Workflow]
+    C -->|Service Request| F[Service Request Workflow]
+    C -->|Urgent / Escalation| G[Escalation Workflow]
+
+    D --> H[Generate Response]
+    E --> H
+    F --> H
+    G --> H
+
+    H --> I[Save Request & Response to CSV Log]
+    I --> J([Display Final Results])
+```
 
 
 ---
 
-# How to Run
+## How to Run
 
-# 1. Install the required packages
+### 1. Install the required packages
 
 ```bash
 pip install -r requirements.txt
@@ -100,27 +96,27 @@ streamlit run app.py
 
 ---
 
-# Sample Requests
+## Sample Requests
 
-# Complaint
+### Complaint
 
 ```text
 I have been charged twice for my last payment.
 ```
 
-# General Enquiry
+### General Enquiry
 
 ```text
 How can I reset my account password?
 ```
 
-# Service Request
+### Service Request
 
 ```text
 Please update my registered mobile number.
 ```
 
-# Escalation / Urgent
+### Escalation / Urgent
 
 ```text
 My bank account has been hacked and ₹50,000 has been transferred without my permission. Please resolve this immediately.
@@ -128,7 +124,7 @@ My bank account has been hacked and ₹50,000 has been transferred without my pe
 
 ---
 
-# Sample Output
+## Sample Output
 
 The application displays:
 
@@ -137,7 +133,7 @@ The application displays:
 - AI-generated Reason
 - Workflow Actions
 
-# Example
+## Example
 
 ```text
 Request Type : Escalation / Urgent
@@ -157,35 +153,35 @@ Actions:
 
 ---
 
-# Screenshots
+## Screenshots
 
-# Home Page
+### Home Page
 
 ![Home Page](assets/Screenshots/home_page.png)
 
-# Complaint Workflow
+### Complaint Workflow
 
 ![Complaint Workflow](assets/Screenshots/complaint.png)
 
-# General Enquiry Workflow
+### General Enquiry Workflow
 
 ![General Enquiry Workflow](assets/Screenshots/general_enquiry.png)
 
-# Service Request Workflow
+### Service Request Workflow
 
 ![Service Request Workflow](assets/Screenshots/service_request.png)
 
-# Escalation / Urgent Workflow
+### Escalation / Urgent Workflow
 
 ![Escalation Workflow](assets/Screenshots/escalation.png)
 
-# CSV Log
+### CSV Log
 
 ![Request Log](assets/Screenshots/CSV_Log.png)
 
 ---
 
-# Future Improvements
+## Future Improvements
 
 - Database integration (SQLite/MySQL)
 - Email notifications
@@ -195,7 +191,7 @@ Actions:
 
 ---
 
-# Author
+## Author
 
 **Soham Targude**
 
